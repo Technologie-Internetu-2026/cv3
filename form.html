@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Záujem o tému | Dátový denník</title>
+  <title>Záujem o analýzu | Ales Jandera</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-  <!-- Shared responsive navbar; the form page is marked active. -->
+  <!-- Spoločné responzívne menu označuje aktívnu stránku formulára. -->
   <nav class="navbar navbar-expand-md navbar-dark fixed-top site-nav" aria-label="Hlavná navigácia">
     <div class="container">
-      <a class="navbar-brand fw-semibold" href="index.html">Dátový denník</a>
+      <a class="navbar-brand fw-semibold" href="index.html">Predikčné analýzy</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-expanded="false" aria-label="Otvoriť menu"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse" id="siteMenu"><ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="index.html">Prehľad</a></li>
@@ -22,29 +22,32 @@
   </nav>
 
   <main class="container py-5">
-    <!-- The container and spacing utilities keep the accessible form readable. -->
-    <section class="form-intro mb-4"><p class="eyebrow mb-1">Zber otázok</p><h1 class="display-6 fw-bold">Čo by si chcel predikovať?</h1><p class="lead">Formulár je ukážkou pomenovaných a označených polí pre spracovanie dát.</p></section>
+    <!-- Kontajner a odsadenia Bootstrapu udržiavajú formulár čitateľný. -->
+    <section class="form-intro mb-4"><p class="eyebrow mb-1">Zber otázok</p><h1 class="display-6 fw-bold">Záujem o predikčné analýzy</h1><h2 class="h4">Navrhni otázku k dátam</h2><p class="lead">Vyplň formulár a vyber oblasť, ktorú by si chcel lepšie pochopiť.</p><p class="zvyraznene">Údaje sa zatiaľ iba odošlú cez GET a nikde sa neukladajú.</p></section>
     <form method="get" action="">
       <div class="mb-3"><label class="form-label" for="full_name">Meno</label><input class="form-control" id="full_name" name="full_name" type="text" required></div>
       <div class="mb-3"><label class="form-label" for="email">E-mail</label><input class="form-control" id="email" name="email" type="email" required></div>
+      <div class="mb-3"><label class="form-label" for="start_date">Začiatok sledovania</label><input class="form-control" id="start_date" name="start_date" type="date"></div>
       <div class="mb-3"><label class="form-label" for="topic">Oblasť predikcie</label><select class="form-select" id="topic" name="topic" required>
-        <option value="">-- vyber --</option><option value="energy">Spotreba energie</option><option value="sales">Predaj</option><option value="weather">Počasie</option><option value="other">Iná oblasť</option>
+        <option value="">-- vyber --</option><option value="energy">Spotreba energie</option><option value="sales">Predaj</option><option value="weather">Počasie</option>
       </select></div>
       <fieldset class="mb-3"><legend class="fs-6">Časový horizont</legend>
         <div class="form-check"><input class="form-check-input" type="radio" name="horizon" id="horizon_short" value="short" checked><label class="form-check-label" for="horizon_short">Krátkodobý</label></div>
         <div class="form-check"><input class="form-check-input" type="radio" name="horizon" id="horizon_long" value="long"><label class="form-check-label" for="horizon_long">Dlhodobý</label></div>
+        <div class="form-check"><input class="form-check-input" type="radio" name="horizon" id="horizon_research" value="research"><label class="form-check-label" for="horizon_research">Výskumný</label></div>
       </fieldset>
       <fieldset class="mb-3"><legend class="fs-6">Zaujíma ma</legend>
         <div class="form-check"><input class="form-check-input" type="checkbox" name="interests[]" id="interest_data" value="data"><label class="form-check-label" for="interest_data">Príprava dát</label></div>
         <div class="form-check"><input class="form-check-input" type="checkbox" name="interests[]" id="interest_metrics" value="metrics"><label class="form-check-label" for="interest_metrics">Metriky modelu</label></div>
       </fieldset>
       <div class="mb-3"><label class="form-label" for="periods">Počet období v dátach</label><input class="form-control" id="periods" name="periods" type="number" min="1" max="10000" value="12"></div>
-      <div class="mb-3"><label class="form-label" for="question">Otázka k projektu</label><textarea class="form-control" id="question" name="question" rows="4"></textarea></div>
-      <div class="mb-3 form-check"><input class="form-check-input" type="checkbox" id="consent" name="consent" value="ano" required><label class="form-check-label" for="consent">Súhlasím s použitím odpovede na účely tejto ukážky.</label></div>
+      <div class="mb-3"><label class="form-label" for="source_url">Odkaz na dátový zdroj (voliteľné)</label><input class="form-control" id="source_url" name="source_url" type="url" placeholder="https://example.com"></div>
+      <div class="mb-3"><label class="form-label" for="message">Správa</label><textarea class="form-control" id="message" name="message" rows="5" maxlength="500"></textarea></div>
+      <div class="mb-3"><label class="form-label" for="chart_color">Farba grafu</label><input class="form-control form-control-color" id="chart_color" name="chart_color" type="color" value="#176b55" title="Vyber farbu grafu"></div>
       <button class="btn btn-dark" type="submit">Odoslať odpoveď</button>
     </form>
   </main>
-  <!-- Footer aligns the author credit with the Bootstrap container. -->
+  <!-- Pätička zarovnáva meno autora a rok s obsahom. -->
   <footer class="site-footer py-4"><div class="container d-flex justify-content-between flex-wrap gap-2"><span>Ales Jandera · Predikčné analýzy</span><span>2026</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
